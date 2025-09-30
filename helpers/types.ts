@@ -13,9 +13,9 @@ export enum eEthereumNetwork {
   main = 'main',
   coverage = 'coverage',
   hardhat = 'hardhat',
-
   tenderly = 'tenderly',
   goerli = 'goerli',
+  stavanger = 'stavanger',
 }
 
 export enum ePolygonNetwork {
@@ -41,6 +41,7 @@ export enum EthereumNetworkNames {
   xdai = 'xdai',
   avalanche = 'avalanche',
   fuji = 'fuji',
+  stavanger = 'stavanger',
 }
 
 export enum AavePools {
@@ -435,6 +436,7 @@ export interface iEthereumParamsPerNetwork<T> {
   [eEthereumNetwork.hardhat]: T;
   [eEthereumNetwork.tenderly]: T;
   [eEthereumNetwork.goerli]: T;
+  [eEthereumNetwork.stavanger]: T;
 }
 
 export interface iPolygonParamsPerNetwork<T> {

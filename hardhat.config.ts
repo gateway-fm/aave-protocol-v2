@@ -2,7 +2,7 @@ import path from 'path';
 import fs from 'fs';
 import { HardhatUserConfig } from 'hardhat/types';
 // @ts-ignore
-import { accounts } from './test-wallets.js';
+import { accounts } from './test-wallets';
 import {
   eAvalancheNetwork,
   eEthereumNetwork,
@@ -41,16 +41,23 @@ const UNLIMITED_BYTECODE_SIZE = process.env.UNLIMITED_BYTECODE_SIZE === 'true';
 
 // Prevent to load scripts before compilation and typechain
 if (!SKIP_LOAD) {
-  ['misc', 'migrations', 'dev', 'full', 'verifications', 'deployments', 'helpers'].forEach(
-    (folder) => {
-      const tasksPath = path.join(__dirname, 'tasks', folder);
-      fs.readdirSync(tasksPath)
-        .filter((pth) => pth.includes('.ts'))
-        .forEach((task) => {
-          require(`${tasksPath}/${task}`);
-        });
-    }
-  );
+  [
+    'misc',
+    'migrations',
+    'dev',
+    'full',
+    'verifications',
+    'deployments',
+    'helpers',
+    'lending-pool',
+  ].forEach((folder) => {
+    const tasksPath = path.join(__dirname, 'tasks', folder);
+    fs.readdirSync(tasksPath)
+      .filter((pth) => pth.includes('.ts'))
+      .forEach((task) => {
+        require(`${tasksPath}/${task}`);
+      });
+  });
 }
 
 require(`${path.join(__dirname, 'tasks/misc')}/set-bre.ts`);
@@ -62,12 +69,10 @@ const getCommonNetworkConfig = (networkName: eNetwork, networkId: number) => ({
   gasMultiplier: DEFAULT_GAS_MUL,
   gasPrice: NETWORKS_DEFAULT_GAS[networkName],
   chainId: networkId,
-  accounts: {
-    mnemonic: MNEMONIC,
-    path: MNEMONIC_PATH,
-    initialIndex: 0,
-    count: 20,
-  },
+  accounts: [
+    process.env.PRIVATE_KEY ? process.env.PRIVATE_KEY : '',
+    process.env.PRIVATE_KEY_2 ? process.env.PRIVATE_KEY_2 : '',
+  ],
 });
 
 let forkMode;
@@ -86,13 +91,18 @@ const buidlerConfig: HardhatUserConfig = {
   },
   etherscan: {
     apiKey: {
-      polygonMumbai: process.env.ETHERSCAN_POLYGON_KEY || '',
-      goerli: process.env.ETHERSCAN_KEY || '',
-      fuji: process.env.ETHERSCAN_SNOWTRACE_KEY || '',
-      mainnet: process.env.ETHERSCAN_KEY || '',
-      polygon: process.env.ETHERSCAN_POLYGON_KEY || '',
-      avalanche: process.env.ETHERSCAN_SNOWTRACE_KEY || '',
+      stavanger: 'f',
     },
+    customChains: [
+      {
+        network: 'stavanger',
+        chainId: 50591822,
+        urls: {
+          apiURL: 'https://explorer.stavanger.gateway.fm/api/',
+          browserURL: 'https://explorer.stavanger.gateway.fm/',
+        },
+      },
+    ],
   },
 
   mocha: {
@@ -118,6 +128,7 @@ const buidlerConfig: HardhatUserConfig = {
     avalanche: getCommonNetworkConfig(eAvalancheNetwork.avalanche, 43114),
     fuji: getCommonNetworkConfig(eAvalancheNetwork.fuji, 43113),
     goerli: getCommonNetworkConfig(eEthereumNetwork.goerli, 5),
+    stavanger: getCommonNetworkConfig(eEthereumNetwork.stavanger, 50591822),
     hardhat: {
       hardfork: 'berlin',
       blockGasLimit: DEFAULT_BLOCK_GAS_LIMIT,

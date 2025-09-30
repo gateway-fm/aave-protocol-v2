@@ -9,6 +9,9 @@ task('aave:mainnet', 'Deploy development enviroment')
   .addFlag('verify', 'Verify contracts at Etherscan')
   .addFlag('skipRegistry', 'Skip addresses provider registration at Addresses Provider Registry')
   .setAction(async ({ verify, skipRegistry }, DRE) => {
+    const signer = DRE.ethers.provider.getSigner();
+    console.log('Signer: ' + (await signer.getAddress()));
+    console.log('Network: ' + DRE.network.name);
     const POOL_NAME = ConfigNames.Aave;
     await DRE.run('set-DRE');
 

@@ -92,6 +92,7 @@ const buidlerConfig: HardhatUserConfig = {
   etherscan: {
     apiKey: {
       stavanger: 'f',
+      devprom: 'f',
     },
     customChains: [
       {
@@ -100,6 +101,14 @@ const buidlerConfig: HardhatUserConfig = {
         urls: {
           apiURL: 'https://explorer.stavanger.gateway.fm/api/',
           browserURL: 'https://explorer.stavanger.gateway.fm/',
+        },
+      },
+      {
+        network: 'devprom',
+        chainId: 179566329,
+        urls: {
+          apiURL: 'https://testnet.promscan.io/api/',
+          browserURL: 'https://testnet.promscan.io/',
         },
       },
     ],
@@ -129,6 +138,7 @@ const buidlerConfig: HardhatUserConfig = {
     fuji: getCommonNetworkConfig(eAvalancheNetwork.fuji, 43113),
     goerli: getCommonNetworkConfig(eEthereumNetwork.goerli, 5),
     stavanger: getCommonNetworkConfig(eEthereumNetwork.stavanger, 50591822),
+    devprom: getCommonNetworkConfig(eEthereumNetwork.devprom, 179566329),
     hardhat: {
       hardfork: 'berlin',
       blockGasLimit: DEFAULT_BLOCK_GAS_LIMIT,

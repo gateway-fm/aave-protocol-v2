@@ -67,6 +67,8 @@ task('full:deploy-lending-pool', 'Deploy lending pool for dev enviroment')
         await addressesProvider.setLendingPoolConfiguratorImpl(lendingPoolConfiguratorImplAddress)
       );
 
+      //log next action
+      console.log('\tGetting configurator proxy...');
       const lendingPoolConfiguratorProxy = await getLendingPoolConfiguratorProxy(
         await addressesProvider.getLendingPoolConfigurator()
       );
@@ -76,10 +78,12 @@ task('full:deploy-lending-pool', 'Deploy lending pool for dev enviroment')
         lendingPoolConfiguratorProxy.address
       );
       const admin = await DRE.ethers.getSigner(await getEmergencyAdmin(poolConfig));
-      // Pause market during deployment
+      // Pause market during deployment (log)
+      console.log('\tPausing lending pool through configurator...');
       await waitForTx(await lendingPoolConfiguratorProxy.connect(admin).setPoolPause(true));
 
-      // Deploy deployment helpers
+      // Deploy deployment helpers (log)
+      console.log('\tDeploying deployment helpers...');
       await deployStableAndVariableTokensHelper(
         [lendingPoolProxy.address, addressesProvider.address],
         verify

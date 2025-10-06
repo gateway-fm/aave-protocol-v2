@@ -57,6 +57,7 @@ export const NETWORKS_RPC_URL: iParamsPerNetwork<string> = {
   [eAvalancheNetwork.fuji]: 'https://api.avax-test.network/ext/bc/C/rpc',
   [eEthereumNetwork.goerli]: `https://eth-goerli.g.alchemy.com/v2/${ALCHEMY_KEY}`,
   [eEthereumNetwork.stavanger]: `https://rpc.stavanger.gateway.fm`,
+  [eEthereumNetwork.devprom]: `https://testnet-rpc.prom.io`,
 };
 
 export const NETWORKS_DEFAULT_GAS: iParamsPerNetwork<number> = {
@@ -74,6 +75,7 @@ export const NETWORKS_DEFAULT_GAS: iParamsPerNetwork<number> = {
   [eAvalancheNetwork.fuji]: 85 * GWEI,
   [eEthereumNetwork.goerli]: 2 * GWEI,
   [eEthereumNetwork.stavanger]: 2 * GWEI,
+  [eEthereumNetwork.devprom]: 2 * GWEI,
 };
 
 export const BLOCK_TO_FORK: iParamsPerNetwork<number | undefined> = {
@@ -91,4 +93,5 @@ export const BLOCK_TO_FORK: iParamsPerNetwork<number | undefined> = {
   [eAvalancheNetwork.fuji]: undefined,
   [eEthereumNetwork.goerli]: undefined,
   [eEthereumNetwork.stavanger]: undefined,
+  [eEthereumNetwork.devprom]: undefined,
 };

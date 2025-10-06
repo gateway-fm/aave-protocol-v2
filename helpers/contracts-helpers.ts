@@ -145,7 +145,7 @@ export const linkBytecode = (artifact: BuidlerArtifact | Artifact, libraries: an
 };
 
 export const getParamPerNetwork = <T>(param: iParamsPerNetwork<T>, network: eNetwork) => {
-  const { main, ropsten, kovan, coverage, buidlerevm, tenderly, goerli, stavanger } =
+  const { main, ropsten, kovan, coverage, buidlerevm, tenderly, goerli, stavanger, devprom } =
     param as iEthereumParamsPerNetwork<T>;
   const { matic, mumbai } = param as iPolygonParamsPerNetwork<T>;
   const { xdai } = param as iXDaiParamsPerNetwork<T>;
@@ -183,6 +183,8 @@ export const getParamPerNetwork = <T>(param: iParamsPerNetwork<T>, network: eNet
       return goerli;
     case eEthereumNetwork.stavanger:
       return stavanger;
+    case eEthereumNetwork.devprom:
+      return devprom;
   }
 };
 

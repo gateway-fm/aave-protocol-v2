@@ -1,4 +1,4 @@
-version: '3.5'
+version: "3.5"
 
 services:
   contracts-env:
@@ -13,6 +13,7 @@ services:
       - $HOME/.tenderly/config.yaml:/root/.tenderly/config.yaml
     environment:
       PRIVATE_KEY: ${PRIVATE_KEY}
+      PRIVATE_KEY_2: ${PRIVATE_KEY_2}
       MNEMONIC: ${MNEMONIC}
       ETHERSCAN_KEY: ${ETHERSCAN_KEY}
       INFURA_KEY: ${INFURA_KEY}

@@ -182,5 +182,8 @@
     "protocol-v2",
     "ethereum",
     "solidity"
-  ]
+  ],
+  "overrides": {
+    "adm-zip@<=0.5.2": "0.5.2"
+  }
 }
